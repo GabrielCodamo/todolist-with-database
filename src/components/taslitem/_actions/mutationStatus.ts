@@ -20,7 +20,7 @@ export async function mutationStatus(id: string) {
         })
 
         return {
-            success: "Tarefa alterado para concluido"
+            success: "Tarefa concluída"
         }
     } catch (error) {
         return console.log(error)

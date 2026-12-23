@@ -13,6 +13,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect } from "react"
 import { updateTask } from "./_actions/updateTask"
 import { toast } from "react-toastify"
+import { formatTaskField } from "@/utils/formatTaskField"
 
 
 const taskSchema = z.object({
@@ -83,15 +84,18 @@ export function TaskInput({ chave }: chaveProps) {
           status: data.status
         })
 
-        resetForm()
         if (update) {
+          resetForm()
           toast.info(update.data, {
             theme: "dark",
             icon: <Check color="white" />,
 
           })
         } else {
-          toast.error("Erro ao atualizar")
+          toast.error("Erro ao atualizar", {
+            theme: "dark"
+          });
+          return
         }
 
         const params = new URLSearchParams(searchParams)
@@ -112,8 +116,8 @@ export function TaskInput({ chave }: chaveProps) {
           dueDate: data.dueDate,
         })
 
-        resetForm()
-        if (cadTasks) {
+        if (cadTasks.data) {
+          resetForm()
           toast.success(cadTasks.data, {
             theme: "dark"
           });
@@ -121,6 +125,7 @@ export function TaskInput({ chave }: chaveProps) {
           toast.error("Erro ao cadastrar", {
             theme: "dark"
           });
+          return
         }
 
         router.refresh()
@@ -144,7 +149,7 @@ export function TaskInput({ chave }: chaveProps) {
           body: JSON.stringify({ id: chave }), // Transforma o objeto JS em string JSON
         });
 
-        const { category, taskName, dueDate } = await response.json()
+        const { category, taskName, dueDate, status } = await response.json()
 
         if (!response.ok) {
           console.warn("Resposta da rede não foi sucesso");
@@ -153,9 +158,11 @@ export function TaskInput({ chave }: chaveProps) {
 
         if (chave) {
           // Seta os valores nos campos desejados
-          setValue("category", category, { shouldValidate: true });
-          setValue("taskName", taskName, { shouldValidate: true });
+          setValue("category", formatTaskField(category), { shouldValidate: true });
+          setValue("taskName", formatTaskField(taskName), { shouldValidate: true });
           setValue("dueDate", new Date(dueDate), { shouldValidate: true });
+          // Mantém a tarefa concluída; o atraso é recalculado a partir do novo prazo
+          setValue("status", status === "COMPLETED" ? "COMPLETED" : "PENDING");
         }
       } catch (err) {
         console.error("Erro no fetch:", err);
@@ -199,8 +206,8 @@ export function TaskInput({ chave }: chaveProps) {
                       <Calendar
                         mode="single"
                         selected={field.value}
-                        // pega datas novas 
-                        disabled={(date) => date < new Date()}
+                        // permite de hoje em diante
+                        disabled={{ before: new Date() }}
                         onSelect={(selectedDate) => {
                           if (selectedDate) field.onChange(selectedDate)
                         }}

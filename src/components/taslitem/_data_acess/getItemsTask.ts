@@ -7,24 +7,19 @@ export async function getTaskItem() {
 
     /**
    * Compara a dueDate (prazo) com a data atual.
-   * Retorna true se o prazo já passou ou é hoje.
+   * Retorna true só depois que o dia do prazo terminou.
+   * Usa o horário do Brasil porque o servidor roda em UTC.
    */
     function isLate(dueDate: Date): boolean {
-        const today = new Date()
-        today.setHours(0, 0, 0, 0) // Zera horário do dia atual
+        // en-CA formata como AAAA-MM-DD, que pode ser comparado como texto
+        const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" })
 
-        const due = new Date(dueDate) // Cria cópia para não mutar o objeto original
-        due.setHours(0, 0, 0, 0)    // Zera horário do prazo
-
-        return due <= today // dueDate anterior ou igual a hoje = LATE
+        return day.format(dueDate) < day.format(new Date())
     }
 
     try {
         // Busca todas as tasks com a dueDate do banco
         const tasks = await prisma.task.findMany({
-            orderBy: {
-                taskName: "asc"
-            },
             select: {
                 taskName: true,
                 category: true,
@@ -38,7 +33,7 @@ export async function getTaskItem() {
 
         // CORREÇÃO: Filtra tasks que venceram E que NÃO estão completas
         const lateTasks = tasks.filter((task) =>
-            isLate(task.dueDate) && // Filtra as tasks onde dueDate (prazo) já passou ou é hoje
+            isLate(task.dueDate) && // Filtra as tasks onde dueDate (prazo) já passou
             task.status !== "COMPLETED" &&
             task.status !== "LATE"
         )
@@ -59,6 +54,9 @@ export async function getTaskItem() {
                 }
             })
         }
+
+        // Ordem alfabética sem separar maiúsculas e acentos
+        tasks.sort((a, b) => a.taskName.localeCompare(b.taskName, "pt-BR"))
 
         return {
             tasks

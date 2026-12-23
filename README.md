@@ -11,7 +11,7 @@ Aplicação completa de tarefas, com filtros por status, busca e calendário de 
 - **Filtrar Tarefas**: Filtra as tarefas por status (Concluídas, Pendentes, Atrasadas) e por termo de busca.
 - **Atualizar Tarefa**: Edite o nome, a categoria e a data de vencimento de tarefas existentes.
 - **Concluir e Excluir**: Marque uma tarefa como concluída ou remova-a direto na tabela.
-- **Status da Tarefa**: As tarefas podem ter os status: `PENDING` (Pendente), `COMPLETED` (Concluída) e `LATE` (Atrasada). Tarefas não concluídas passam para atrasadas automaticamente quando o prazo chega.
+- **Status da Tarefa**: As tarefas podem ter os status: `PENDING` (Pendente), `COMPLETED` (Concluída) e `LATE` (Atrasada). Tarefas não concluídas passam para atrasadas automaticamente no dia seguinte ao prazo.
 - **Estatísticas**: Exibe o total de tarefas, tarefas concluídas, pendentes e atrasadas.
 
 ## Estrutura do Projeto
@@ -23,7 +23,7 @@ O projeto segue a estrutura de pastas comum de aplicações Next.js, com algumas
 - `src/components/taskfilters/taskfilters.tsx`: Componente para filtrar tarefas por status e por termo de busca. Atualiza os parâmetros de busca na URL para refletir os filtros selecionados.
 - `src/components/taskcard/task.tsx`: Componente que exibe as estatísticas gerais das tarefas (total, concluídas, pendentes, atrasadas).
 - `src/components/taslitem/taskitem.tsx`: Server Component que busca as tarefas no banco e monta a tabela. As linhas, com os filtros e as ações de concluir, editar e excluir, ficam em `components/tabledata/taskdata.tsx`.
-- `src/components/taslitem/_data_acess/getItemsTask.ts`: Busca as tarefas em ordem alfabética e marca como atrasadas as que chegaram ao prazo.
+- `src/components/taslitem/_data_acess/getItemsTask.ts`: Busca as tarefas em ordem alfabética e marca como atrasadas as que passaram do prazo.
 - `src/components/inputtask/_actions/createTask.ts` e `src/components/inputtask/_actions/updateTask.ts`: Server Actions para criar e atualizar tarefas, respectivamente, interagindo diretamente com o banco de dados via Prisma.
 - `prisma/schema.prisma`: Define o esquema do banco de dados, incluindo o modelo `Task` e o `TaskStatus` enum.
 - `src/app/layout.tsx`: O layout raiz da aplicação, definindo a estrutura HTML e importando as fontes e estilos globais.

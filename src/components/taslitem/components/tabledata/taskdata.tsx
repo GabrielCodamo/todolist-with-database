@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { TableBody, TableCell, TableRow } from "@/components/ui/table"
 import { formatDate } from "@/utils/format.currency"
+import { formatTaskField } from "@/utils/formatTaskField"
+import { normalizeTaskField } from "@/utils/normalizeTaskField"
 import { Check, Circle, Plus, RefreshCw, Trash2 } from "lucide-react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { deleteTask } from "../../_actions/deleteTask"
@@ -11,10 +13,6 @@ import { mutationStatus } from "../../_actions/mutationStatus"
 import { DataProps } from "@/types/tasks"
 import { toast } from "react-toastify"
 
-
-const formatSlug = (text: string) => {
-  return text.replace(/-/g, ' ');
-}
 
 interface DynamicTaskProps {
   data: DataProps[]
@@ -67,11 +65,16 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
   async function handleClickDelete(id: string) {
     const deleteId = await deleteTask(id)
 
-    if (deleteId) {
+    if (deleteId.sucess) {
       toast.success(`${deleteId.sucess}`, {
         theme: "dark",
         icon: <Trash2 size={20} color="#ff4d4d" />,
       })
+    } else {
+      toast.error("Erro ao excluir a tarefa", {
+        theme: "dark"
+      })
+      return
     }
 
     router.refresh()
@@ -79,15 +82,16 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
 
   async function handleMutatedStatus(id: string) {
     const mutationCompleted = await mutationStatus(id)
-    if (mutationCompleted) {
+    if (mutationCompleted?.success) {
       toast.success(`${mutationCompleted.success}`, {
         theme: "dark",
         icon: <RefreshCw className="animate-spin" />
       })
     } else {
-      toast.error(`Erro ao mudar a task`, {
+      toast.error("Erro ao concluir a tarefa", {
         theme: "dark"
       })
+      return
     }
     router.refresh()
   }
@@ -150,8 +154,10 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
     }
 
     if (search) {
+      // Compara sem acentos, maiúsculas ou hifens
+      const term = normalizeTaskField(search)
       filteredData = filteredData.filter((task) =>
-        task.taskName.toLowerCase().includes(search.toLowerCase())
+        normalizeTaskField(task.taskName).includes(term)
       );
     }
 
@@ -185,10 +191,10 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
                 <div className="flex gap-3 items-center ">
                   {
                     task.status !== "COMPLETED" ?
-                      formatSlug(task.taskName)
+                      formatTaskField(task.taskName)
                       :
                       <div className="text-muted-foreground line-through decoration-muted-foreground/50">
-                        {formatSlug(task.taskName)}
+                        {formatTaskField(task.taskName)}
                       </div>
                   }
                 </div>
@@ -199,7 +205,7 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
                 }
               </TableCell>
               <TableCell className="capitalize text-[#ffffffe4] pl-3">
-                {task.category}
+                {formatTaskField(task.category)}
               </TableCell>
               <TableCell className="text-[#ffffffe4]">
                 {

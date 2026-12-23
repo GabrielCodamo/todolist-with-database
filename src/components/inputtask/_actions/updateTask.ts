@@ -20,15 +20,15 @@ export async function updateTask({ chave, category, taskName, dueDate, status }:
                 id: chave
             },
             data: {
-                taskName,
-                category,
+                taskName: taskName.trim(),
+                category: category.trim(),
                 dueDate,
                 status
             }
         })
 
         return {
-            data: "Tarefa Atualizado com sucesso"
+            data: "Tarefa atualizada com sucesso"
         }
     } catch (error) {
         console.error("Erro ao atualizar a tarefa: ", error)

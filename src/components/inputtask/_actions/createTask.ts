@@ -2,7 +2,6 @@
 
 import { prisma } from "@/lib/prisma"
 import { Prisma } from "../../../../generated/prisma/client"
-import { normalizeTaskField } from "@/utils/normalizeTaskField"
 
 export type task = Prisma.TaskModel["status"]
 
@@ -21,13 +20,11 @@ export async function createTask(data: createTaskProps) {
     }
 
     try {
-        const modifyNameTask = normalizeTaskField(data.nameTask)
-        const modifyCategoryTask = normalizeTaskField(data.category)
         await prisma.task.create({
             data: {
-                taskName: modifyNameTask,
+                taskName: data.nameTask.trim(),
                 dueDate: data.dueDate,
-                category: modifyCategoryTask,
+                category: data.category.trim(),
                 status: data.status
             }
         })

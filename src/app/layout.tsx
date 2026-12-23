@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "todolist-with-database",
+  title: "Lista de Tarefas",
   description: "Lista de tarefas com banco de dados",
 };
 
