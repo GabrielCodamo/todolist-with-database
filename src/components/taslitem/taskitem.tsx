@@ -32,25 +32,25 @@ export async function TaskItem({ status, search }: TaskItemProps) {
                   Tarefa
                 </div>
               </TableHead>
-              <TableHead className="font-semibold">
+              <TableHead className="hidden sm:table-cell font-semibold">
                 <div className="flex items-center gap-1.5 text-[#ffffffe4]">
                   <Info className="h-4 w-4 text-[#ffffffe4]" />
                   Status
                 </div>
               </TableHead>
-              <TableHead className="font-semibold">
+              <TableHead className="hidden lg:table-cell font-semibold">
                 <div className="flex items-center gap-1.5 text-[#ffffffe4]">
                   <ListChecks className="h-4.5 w-4.5 text-[#ffffffe4]" />
                   Categoria
                 </div>
               </TableHead>
-              <TableHead className="font-semibold">
+              <TableHead className="hidden lg:table-cell font-semibold">
                 <div className="flex items-center gap-1.5 text-[#ffffffe4]">
                   <Calendar className="h-4 w-4 text-[#ffffffe4]" />
                   Data
                 </div>
               </TableHead>
-              <TableHead className="font-semibold">
+              <TableHead className="hidden sm:table-cell font-semibold">
                 <div className="flex items-center gap-1.5 text-[#ffffffe4]">
                   <Calendar className="h-4 w-4 text-[#ffffffe4]" />
                   Prazo

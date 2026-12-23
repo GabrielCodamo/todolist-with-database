@@ -187,7 +187,7 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
                   </Button>
                 </div>
               </TableCell>
-              <TableCell className="text-[#ffffffe4]">
+              <TableCell className="text-[#ffffffe4] whitespace-normal wrap-anywhere">
                 <div className="flex gap-3 items-center ">
                   {
                     task.status !== "COMPLETED" ?
@@ -198,21 +198,27 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
                       </div>
                   }
                 </div>
+                {/* Em telas menores, as colunas ocultas aparecem embaixo do nome */}
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground lg:hidden">
+                  <span className="sm:hidden">{TaskTradutor(task.status)}</span>
+                  <span className="capitalize">{formatTaskField(task.category)}</span>
+                  <span className="sm:hidden">Prazo: {formatDate(task.dueDate)}</span>
+                </div>
               </TableCell>
-              <TableCell className="text-[#ffffffe4] pl-3">
+              <TableCell className="hidden sm:table-cell text-[#ffffffe4] pl-3">
                 {
                   TaskTradutor(task.status)
                 }
               </TableCell>
-              <TableCell className="capitalize text-[#ffffffe4] pl-3">
+              <TableCell className="hidden lg:table-cell capitalize text-[#ffffffe4] pl-3 whitespace-normal wrap-anywhere">
                 {formatTaskField(task.category)}
               </TableCell>
-              <TableCell className="text-[#ffffffe4]">
+              <TableCell className="hidden lg:table-cell text-[#ffffffe4]">
                 {
                   formatDate(task.createdAt)
                 }
               </TableCell>
-              <TableCell className="text-[#ffffffe4]">
+              <TableCell className="hidden sm:table-cell text-[#ffffffe4]">
                 {
                   formatDate(task.dueDate)
                 }
