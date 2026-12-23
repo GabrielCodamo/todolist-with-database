@@ -195,6 +195,7 @@ export function TaskInput({ chave }: chaveProps) {
                     <PopoverTrigger asChild>
                       <Button
                         type="button"
+                        aria-label="Escolher prazo"
                         className={`${field.value &&
                           'bg-blue-700  hover:bg-blue-500 rounded-lg text-white'
                           }`}
@@ -235,6 +236,7 @@ export function TaskInput({ chave }: chaveProps) {
             <div className=" flex justify-center items-center">
               <Button
                 type="submit"
+                aria-label="Salvar tarefa"
                 size="icon"
                 className="hover:cursor-pointer h-9 w-9 shrink-0 bg-blue-700 rounded-lg hover:bg-blue-500"
               >

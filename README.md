@@ -39,6 +39,20 @@ O projeto segue a estrutura de pastas comum de aplicações Next.js, com algumas
 - [PostgreSQL](https://www.postgresql.org/): Banco de dados relacional.
 - [shadcn/ui](https://ui.shadcn.com/): Coleção de componentes UI reutilizáveis.
 - [Tailwind CSS](https://tailwindcss.com/): Framework CSS utilitário para estilização.
+- [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/): Testes automatizados.
+
+## Testes
+
+Os testes usam [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/), e não precisam de banco de dados.
+
+```bash
+npm test          # roda os testes e repete a cada alteração
+npm run test:run  # roda uma única vez
+```
+
+- **Funções**: regra de atraso, incluindo o fuso horário, e tratamento dos textos.
+- **Formulário**: validação, gravação da tarefa e aviso quando o banco falha.
+- **Tabela**: filtro por status, busca sem acentos e falha ao excluir.
 
 ## Configuração e Instalação
 

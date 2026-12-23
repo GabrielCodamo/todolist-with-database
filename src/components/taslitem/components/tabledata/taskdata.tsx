@@ -175,6 +175,7 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
               <TableCell>
                 <div className="flex justify-center items-center">
                   <Button
+                    aria-label="Concluir tarefa"
                     onClick={() => handleMutatedStatus(task.id)}
                     className={`"flex w-5 h-6 items-center justify-center rounded-full border-2 transition-all duration-200  cursor-pointer border-bg-[#0F0F0F]
            ${task.status !== "COMPLETED" ? "hover:border-emerald-600" : "border-emerald-600"}`}>
@@ -227,6 +228,7 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
                 <div className="flex gap-4 justify-center items-center">
                   <Button
                     size="icon"
+                    aria-label="Editar tarefa"
                     onClick={() => handleClickPlus(task.id)}
 
                     className="h-6 w-6 hover:cursor-pointer hover:bg-transparent bg-transparent shrink-0 rounded-lg "
@@ -234,6 +236,7 @@ export function TaskData({ data, searchParamsTask, search }: DynamicTaskProps) {
                     <Plus className="md:hidden text-[#ffffffe4] bg-transparent md:hover:bg-transparent group-hover:block" />
                   </Button>
                   <Button
+                    aria-label="Excluir tarefa"
                     onClick={() => handleClickDelete(task.id)}
                     className="h-6 w-6 bg-transparent hover:bg-transparent cursor-pointer">
                     <Trash2 className="md:hidden md:hover:bg-transparent text-red-800 group-hover:block" />
